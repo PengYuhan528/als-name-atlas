@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="ALS address name translation explorer for Sha Tin District">
+    <title>ALS Name Atlas | Data Explorer</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+    <script src="visualizations.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#" aria-label="ALS Name Atlas home">
+          <span class="brand-mark" aria-hidden="true">A</span>
+          <span class="brand-copy">
+            <strong>ALS Name Atlas</strong>
+            <span data-i18n="brandSubtitle">Sha Tin address-name translation explorer</span>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary navigation">
+          <a class="nav-link is-active" href="#data-explorer" aria-current="page" data-i18n="navExplorer">Data Explorer</a>
+          <a class="nav-link" href="codebook.html" data-codebook-link data-i18n="navCodebook">Codebook</a>
+          <a class="nav-link" href="report.html" data-report-link data-i18n="navReport">Report</a>
+        </nav>
+
+        <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch language">
+          <span class="language-current">EN</span>
+          <span aria-hidden="true">/</span>
+          <span class="language-other">繁中</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="data-explorer" class="page-shell">
+      <section class="hero" aria-labelledby="pageTitle">
+        <p class="eyebrow" data-i18n="eyebrow">Bilingual address names</p>
+        <div class="hero-copy">
+          <div>
+            <h1 id="pageTitle" data-i18n="pageTitle">Data Explorer</h1>
+            <p class="hero-summary" data-i18n="heroSummary">
+              Explore how English place and building names are rendered in Traditional Chinese.
+            </p>
+          </div>
+          <div class="dataset-meta" aria-label="Dataset summary">
+            <span class="meta-value" id="datasetTotal">1,610</span>
+            <span class="meta-label" data-i18n="datasetRecords">records</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="control-card" aria-labelledby="filtersTitle">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker" data-i18n="filterKicker">Find a name pair</p>
+            <h2 id="filtersTitle" data-i18n="filterTitle">Search and filter</h2>
+          </div>
+          <button class="text-button" id="resetFilters" type="button" data-i18n="resetFilters">Clear filters</button>
+        </div>
+
+        <div class="search-row">
+          <label class="sr-only" for="searchInput" data-i18n="searchLabel">Search</label>
+          <div class="search-field">
+            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m16.2 16.2 4.1 4.1"></path>
+            </svg>
+            <input
+              id="searchInput"
+              name="q"
+              type="search"
+              autocomplete="off"
+              placeholder="Search English or Chinese names"
+              data-i18n-placeholder="searchPlaceholder"
+            >
+          </div>
+        </div>
+
+        <div class="filter-grid">
+          <label class="field">
+            <span class="field-label" data-i18n="unitLabel">Type</span>
+            <select id="unitFilter" name="unit">
+              <option value="" data-i18n="allUnits">All types</option>
+              <option value="street" data-i18n="unitStreet">Street</option>
+              <option value="building" data-i18n="unitBuilding">Building</option>
+              <option value="estate/facility" data-i18n="unitEstate">Estate / Facility</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="field-label" data-i18n="categoryLabel">Translation strategy</span>
+            <select id="categoryFilter" name="cat">
+              <option value="" data-i18n="allCategories">All categories</option>
+              <option value="Transliteration" data-i18n="catTransliteration">Transliteration</option>
+              <option value="Free translation" data-i18n="catFree">Free translation</option>
+              <option value="Hybrid" data-i18n="catHybrid">Hybrid</option>
+              <option value="Other" data-i18n="catOther">Other</option>
+            </select>
+          </label>
+
+          <label class="checkbox-field" for="humanCheckedFilter">
+            <input id="humanCheckedFilter" name="human" type="checkbox" value="yes">
+            <span class="checkbox-box" aria-hidden="true"></span>
+            <span>
+              <strong data-i18n="humanCheckedOnly">Human checked only</strong>
+              <small data-i18n="humanCheckedHint">Show records marked “yes”</small>
+            </span>
+          </label>
+        </div>
+      </section>
+
+      <section class="viz-section" aria-labelledby="vizTitle">
+        <div class="section-heading viz-heading">
+          <div>
+            <p class="section-kicker" data-i18n="vizKicker">Patterns</p>
+            <h2 id="vizTitle" data-i18n="vizTitle">Interactive visual analysis</h2>
+            <p class="section-copy" data-i18n="vizSummary">
+              Compare translation strategies across name types. Click any node, tile, or cell to apply its filters.
+            </p>
+          </div>
+        </div>
+
+        <div class="viz-grid">
+          <article class="chart-card chart-wide">
+            <div class="chart-header">
+              <div>
+                <p class="section-kicker" data-i18n="sankeyKicker">Flow</p>
+                <h3 id="sankeyTitle" data-i18n="sankeyTitle">Name type to translation strategy</h3>
+              </div>
+              <span class="chart-hint" data-i18n="chartClickHint">Click to filter</span>
+            </div>
+            <svg id="sankeyChart" class="chart-svg" role="img" aria-labelledby="sankeyTitle sankeyQuestion"></svg>
+            <p class="chart-question" id="sankeyQuestion" data-i18n="sankeyQuestion">
+              How does each name type distribute across translation strategies?
+            </p>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-header">
+              <div>
+                <p class="section-kicker" data-i18n="treemapKicker">Hierarchy</p>
+                <h3 id="treemapTitle" data-i18n="treemapTitle">Strategy share within name types</h3>
+              </div>
+              <span class="chart-hint" data-i18n="chartClickHint">Click to filter</span>
+            </div>
+            <svg id="treemapChart" class="chart-svg" role="img" aria-labelledby="treemapTitle treemapQuestion"></svg>
+            <p class="chart-question" id="treemapQuestion" data-i18n="treemapQuestion">
+              Which strategy occupies the largest share inside each name type?
+            </p>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-header">
+              <div>
+                <p class="section-kicker" data-i18n="heatmapKicker">Distribution</p>
+                <h3 id="heatmapTitle" data-i18n="heatmapTitle">Strategy concentration by name type</h3>
+              </div>
+              <label class="mini-control">
+                <span data-i18n="heatmapMetricLabel">Measure</span>
+                <select id="heatmapMetric">
+                  <option value="count" data-i18n="metricCount">Count</option>
+                  <option value="share" data-i18n="metricShare">Row percentage</option>
+                </select>
+              </label>
+            </div>
+            <svg id="heatmapChart" class="chart-svg" role="img" aria-labelledby="heatmapTitle heatmapQuestion"></svg>
+            <p class="chart-question" id="heatmapQuestion" data-i18n="heatmapQuestion">
+              Which name type–strategy combinations are most common or concentrated?
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="table-card" aria-labelledby="resultHeading">
+        <div class="table-card-header">
+          <div>
+            <p class="section-kicker" data-i18n="resultsKicker">Dataset</p>
+            <h2 id="resultHeading" data-i18n="resultTitle">Name pairs</h2>
+          </div>
+          <div class="table-actions">
+            <p class="showing-count" id="showingCount" aria-live="polite">Showing 1,610 entries</p>
+            <button class="secondary-button" id="exportCsv" type="button" data-i18n="exportCsv">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="active-filters" id="activeFilters" aria-live="polite"></div>
+
+        <div class="table-scroll" tabindex="0" aria-label="Address name records">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">
+                  <button class="sort-button" type="button" data-sort="id">
+                    <span data-i18n="colId">ID</span><span class="sort-indicator" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col">
+                  <button class="sort-button" type="button" data-sort="source_text">
+                    <span data-i18n="colEnglish">English name</span><span class="sort-indicator" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col">
+                  <button class="sort-button" type="button" data-sort="target_text">
+                    <span data-i18n="colChinese">Chinese name</span><span class="sort-indicator" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col">
+                  <button class="sort-button" type="button" data-sort="unit">
+                    <span data-i18n="colUnit">Type</span><span class="sort-indicator" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col">
+                  <button class="sort-button" type="button" data-sort="category">
+                    <span data-i18n="colCategory">Translation strategy</span><span class="sort-indicator" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col">
+                  <button class="sort-button" type="button" data-sort="human_checked">
+                    <span data-i18n="colChecked">Human checked</span><span class="sort-indicator" aria-hidden="true"></span>
+                  </button>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="resultsBody"></tbody>
+          </table>
+          <div class="empty-state" id="emptyState" hidden>
+            <strong data-i18n="emptyTitle">No matching records</strong>
+            <span data-i18n="emptyHint">Try changing the search term or filters.</span>
+          </div>
+        </div>
+
+        <footer class="table-card-footer">
+          <span id="footerTotal">Showing 1,610 entries</span>
+        </footer>
+      </section>
+    </main>
+  </body>
+</html>

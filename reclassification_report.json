@@ -1,0 +1,266 @@
+[
+  {
+    "old_id": "bd_0120",
+    "new_id": "ef_0027",
+    "source_text": "CITIMARK",
+    "target_text": "都會廣場",
+    "old_unit": "building",
+    "new_unit": "estate/facility",
+    "reason": "plaza_or_square",
+    "merged_with_old_ids": []
+  },
+  {
+    "old_id": "bd_0122",
+    "new_id": "ef_0030",
+    "source_text": "CITYLINK PLAZA",
+    "target_text": "連城廣場",
+    "old_unit": "building",
+    "new_unit": "estate/facility",
+    "reason": "plaza_or_square",
+    "merged_with_old_ids": []
+  },
+  {
+    "old_id": "bd_0162",
+    "new_id": "ef_0044",
+    "source_text": "ENTERPRISE PLACE",
+    "target_text": "企業廣場",
+    "old_unit": "building",
+    "new_unit": "estate/facility",
+    "reason": "plaza_or_square",
+    "merged_with_old_ids": []
+  },
+  {
+    "old_id": "bd_0317",
+    "new_id": "ef_0084",
+    "source_text": "HIN TIN SWIMMING POOL",
+    "target_text": "顯田游泳池",
+    "old_unit": "building",
+    "new_unit": "estate/facility",
+    "reason": "swimming_pool",
+    "merged_with_old_ids": [
+      "ef_0081"
+    ]
+  },
+  {
+    "old_id": "bd_0394",
+    "new_id": "ef_0104",
+    "source_text": "JUBILEE SQUARE",
+    "target_text": "銀禧薈",
+    "old_unit": "building",
+    "new_unit": "estate/facility",
+    "reason": "plaza_or_square",
+    "merged_with_old_ids": []
+  },
+  {
+    "old_id": "bd_0473",
+    "new_id": "ef_0123",
+    "source_text": "KINGS WING PLAZA 1",
+    "target_text": "京瑞廣場1期",
+    "old_unit": "building",
+    "new_unit": "estate/facility",
+    "reason": "plaza_or_square",
+    "merged_with_old_ids": []
+  },
+  {
+    "old_id": "bd_0474",
+    "new_id": "ef_0124",
+    "source_text": "KINGS WING PLAZA 2",
+    "target_text": "京瑞廣場2期",
+    "old_unit": "building",
+    "new_unit": "estate/facility",
+    "reason": "plaza_or_square",
+    "merged_with_old_ids": []
+  },
+  {
+    "old_id": "bd_0607",
+    "new_id": "ef_0153",
+    "source_text": "MA ON SHAN PARK",
+    "target_text": "馬鞍山公園",
+    "old_unit": "building",
+    "new_unit": "estate/facility",
+    "reason": "park",
+    "merged_with_old_ids": []
+  },
+  {
+    "old_id": "bd_0608",
+    "new_id": "ef_0154",
+    "source_text": "MA ON SHAN PLAZA",
+    "target_text": "馬鞍山廣場",
+    "old_unit": "building",
+    "new_unit": "estate/facility",
+    "reason": "plaza_or_square",
+    "merged_with_old_ids": []
+  },
+  {
+    "old_id": "bd_0610",
+    "new_id": "ef_0155",
+    "source_text": "MA ON SHAN RECREATION GROUND",
+    "target_text": "馬鞍山遊樂場",
+    "old_unit": "building",
+    "new_unit": "estate/facility",
+    "reason": "playground_or_recreation_ground",
+    "merged_with_old_ids": [
+      "ef_0147"
+    ]
+  },
+  {
+    "old_id": "bd_0612",
+    "new_id": "ef_0157",
+    "source_text": "MA ON SHAN SPORTS GROUND",
+    "target_text": "馬鞍山運動場",
+    "old_unit": "building",
+    "new_unit": "estate/facility",
+    "reason": "sports_ground",
+    "merged_with_old_ids": []
+  },
+  {
+    "old_id": "bd_0615",
+    "new_id": "ef_0158",
+    "source_text": "MA ON SHAN SWIMMING POOL",
+    "target_text": "馬鞍山游泳池",
+    "old_unit": "building",
+    "new_unit": "estate/facility",
+    "reason": "swimming_pool",
+    "merged_with_old_ids": []
+  },
+  {
+    "old_id": "bd_0660",
+    "new_id": "ef_0169",
+    "source_text": "METROPOLE SQUARE",
+    "target_text": "新都廣場",
+    "old_unit": "building",
+    "new_unit": "estate/facility",
+    "reason": "plaza_or_square",
+    "merged_with_old_ids": []
+  },
+  {
+    "old_id": "bd_0720",
+    "new_id": "ef_0193",
+    "source_text": "PENFOLD PARK",
+    "target_text": "彭福公園",
+    "old_unit": "building",
+    "new_unit": "estate/facility",
+    "reason": "park",
+    "merged_with_old_ids": []
+  },
+  {
+    "old_id": "bd_0736",
+    "new_id": "ef_0198",
+    "source_text": "PLAZA ASCOT",
+    "target_text": "駿景廣場",
+    "old_unit": "building",
+    "new_unit": "estate/facility",
+    "reason": "plaza_or_square",
+    "merged_with_old_ids": []
+  },
+  {
+    "old_id": "bd_0807",
+    "new_id": "ef_0222",
+    "source_text": "SHA TIN CENTRAL (NEW TOWN PLAZA) BUS TERMINUS",
+    "target_text": "沙田市中心(新城市廣場) 巴士總站",
+    "old_unit": "building",
+    "new_unit": "estate/facility",
+    "reason": "transport_terminal",
+    "merged_with_old_ids": []
+  },
+  {
+    "old_id": "bd_0820",
+    "new_id": "ef_0227",
+    "source_text": "SHA TIN JOCKEY CLUB SQUASH COURTS",
+    "target_text": "沙田馬會公眾壁球場",
+    "old_unit": "building",
+    "new_unit": "estate/facility",
+    "reason": "sports_court",
+    "merged_with_old_ids": []
+  },
+  {
+    "old_id": "bd_0821",
+    "new_id": "ef_0228",
+    "source_text": "SHA TIN JOCKEY CLUB SWIMMING POOL",
+    "target_text": "沙田賽馬會游泳池",
+    "old_unit": "building",
+    "new_unit": "estate/facility",
+    "reason": "swimming_pool",
+    "merged_with_old_ids": []
+  },
+  {
+    "old_id": "bd_0832",
+    "new_id": "ef_0232",
+    "source_text": "SHA TIN SPORTS GROUND",
+    "target_text": "沙田運動場",
+    "old_unit": "building",
+    "new_unit": "estate/facility",
+    "reason": "sports_ground",
+    "merged_with_old_ids": []
+  },
+  {
+    "old_id": "bd_0881",
+    "new_id": "ef_0245",
+    "source_text": "SHUI CHUEN O PLAZA",
+    "target_text": "水泉澳廣場",
+    "old_unit": "building",
+    "new_unit": "estate/facility",
+    "reason": "plaza_or_square",
+    "merged_with_old_ids": []
+  },
+  {
+    "old_id": "bd_0888",
+    "new_id": "ef_0248",
+    "source_text": "SIU LEK YUEN ROAD PLAYGROUND",
+    "target_text": "小瀝源路遊樂場",
+    "old_unit": "building",
+    "new_unit": "estate/facility",
+    "reason": "playground_or_recreation_ground",
+    "merged_with_old_ids": []
+  },
+  {
+    "old_id": "bd_0946",
+    "new_id": "ef_0263",
+    "source_text": "TECHNOLOGY PARK",
+    "target_text": "達利廣場",
+    "old_unit": "building",
+    "new_unit": "estate/facility",
+    "reason": "plaza_or_square",
+    "merged_with_old_ids": []
+  },
+  {
+    "old_id": "bd_0993",
+    "new_id": "ef_0285",
+    "source_text": "TOPSAIL PLAZA",
+    "target_text": "華順廣場",
+    "old_unit": "building",
+    "new_unit": "estate/facility",
+    "reason": "plaza_or_square",
+    "merged_with_old_ids": []
+  },
+  {
+    "old_id": "bd_1004",
+    "new_id": "ef_0286",
+    "source_text": "TSANG TAI UK PLAYGROUND",
+    "target_text": "曾大屋遊樂場",
+    "old_unit": "building",
+    "new_unit": "estate/facility",
+    "reason": "playground_or_recreation_ground",
+    "merged_with_old_ids": []
+  },
+  {
+    "old_id": "bd_1059",
+    "new_id": "ef_0304",
+    "source_text": "WO CHE PLAZA",
+    "target_text": "禾輋廣場",
+    "old_unit": "building",
+    "new_unit": "estate/facility",
+    "reason": "plaza_or_square",
+    "merged_with_old_ids": []
+  },
+  {
+    "old_id": "bd_1136",
+    "new_id": "ef_0319",
+    "source_text": "YUEN WO PLAYGROUND",
+    "target_text": "源禾遊樂場",
+    "old_unit": "building",
+    "new_unit": "estate/facility",
+    "reason": "playground_or_recreation_ground",
+    "merged_with_old_ids": []
+  }
+]

@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Codebook and validation log for the ALS address-name translation corpus">
+    <title>ALS Name Atlas | Codebook</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="codebook.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="ALS Name Atlas home">
+          <span class="brand-mark" aria-hidden="true">A</span>
+          <span class="brand-copy">
+            <strong>ALS Name Atlas</strong>
+            <span data-page-subtitle>Codebook and validation record</span>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary navigation">
+          <a class="nav-link" href="index.html" data-explorer-link data-nav-explorer>Data Explorer</a>
+          <a class="nav-link is-active" href="codebook.html" aria-current="page" data-nav-codebook>Codebook</a>
+          <a class="nav-link" href="report.html" data-report-link>Report</a>
+        </nav>
+
+        <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch language">
+          <span class="language-current">EN</span>
+          <span aria-hidden="true">/</span>
+          <span class="language-other">繁中</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <div class="page-hero">
+        <p class="eyebrow" data-page-eyebrow>Methodology</p>
+        <h1 data-page-title>Codebook</h1>
+        <p class="hero-summary" data-page-summary>
+          Definitions, decision rules, examples, and the validation record used for the Sha Tin address-name corpus.
+        </p>
+      </div>
+
+      <div data-lang-panel="en">
+        <section class="content-card">
+          <p class="section-kicker">Research frame</p>
+          <h2>How do street and building names differ?</h2>
+          <p>
+            This study compares the Chinese renderings of English street names with those of building,
+            estate, and facility names in Sha Tin District. The central question is whether streets
+            preserve local phonetic forms more strongly, while buildings and facilities allow more
+            semantic description, mixed naming, or creative commercial naming.
+          </p>
+          <div class="callout">
+            <strong>Classification unit:</strong> a unique bilingual name pair, identified by English
+            name, Chinese name, and <code>unit</code>. Duplicate address points do not create extra
+            classification units.
+          </div>
+        </section>
+
+        <section class="content-card">
+          <p class="section-kicker">Categories</p>
+          <h2>Four-category scheme</h2>
+          <p>
+            The scheme is informed by the translation procedures discussed by Vinay and Darbelnet
+            (1958/1995), especially borrowing, literal translation, and adaptation. Their categories
+            are adapted here to focus on how proper names and descriptive name components are rendered.
+          </p>
+          <div class="table-responsive">
+            <table class="codebook-table">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Definition</th>
+                  <th>Decision rule</th>
+                  <th>Examples and boundaries</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="category-name">Transliteration</span></td>
+                  <td>The meaningful name core is represented mainly through Chinese characters chosen for its sound, even when a generic type such as ROAD or HOUSE is translated.</td>
+                  <td>Use when the principal proper-name component is recognisable as a phonetic rendering and no identifiable semantic component changes the strategy.</td>
+                  <td>
+                    <strong>Positive:</strong> A KUNG KOK SHAN ROAD → 亞公角山路<br>
+                    <strong>Negative:</strong> LION ROCK TUNNEL ROAD → 獅子山隧道公路<br>
+                    <strong>Boundary:</strong> ASCOT HEIGHTS → 雅士閣; Ascot is rendered phonetically, while the generic HEIGHTS element is not the deciding component.
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="category-name">Free translation</span></td>
+                  <td>The Chinese name conveys the meaning of the English name rather than its sound.</td>
+                  <td>Use when the meaningful components can be identified as semantic equivalents, including established institutional terminology.</td>
+                  <td>
+                    <strong>Positive:</strong> LION ROCK TUNNEL ROAD → 獅子山隧道公路<br>
+                    <strong>Negative:</strong> MONTE PATH → 綠怡徑<br>
+                    <strong>Boundary:</strong> GOLDEN LION GARDEN → 金獅花園 is semantic even though the order is adjusted in Chinese.
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="category-name">Hybrid</span></td>
+                  <td>The Chinese name contains both a phonetic rendering of a proper name and a semantic translation of another meaningful component.</td>
+                  <td>Use when both procedures are identifiable. A generic structural suffix alone is not enough to make a name hybrid.</td>
+                  <td>
+                    <strong>Positive:</strong> A KUNG KOK GOVERNMENT QUARTERS → 亞公角政府宿舍<br>
+                    <strong>Negative:</strong> A KUNG KOK SHAN ROAD → 亞公角山路<br>
+                    <strong>Boundary:</strong> SHA TIN HEIGHTS ROAD → 沙田嶺路; Sha Tin is phonetically retained, while HEIGHTS is rendered as 嶺.
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="category-name">Other</span></td>
+                  <td>The pair retains English, uses a brand-led or creative local name, changes the name beyond reliable sound or sense correspondence, or cannot be classified with confidence.</td>
+                  <td>Use after checking whether the pair is neither clearly phonetic nor clearly semantic. Add <code>category_ambiguous</code> to notes when evidence is insufficient rather than inventing a strategy.</td>
+                  <td>
+                    <strong>Positive:</strong> ALTISSIMO → 泓碧<br>
+                    <strong>Negative:</strong> CHRIST COLLEGE → 基督書院<br>
+                    <strong>Boundary:</strong> TECHNOLOGY PARK → 達利廣場 is treated as Other because neither lexical component is transferred directly.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="content-card">
+          <p class="section-kicker">Decision order</p>
+          <h2>Avoiding overlapping labels</h2>
+          <ol>
+            <li>Check first for retained English, an unexplained brand name, a fully creative rename, or insufficient evidence. Use <strong>Other</strong>.</li>
+            <li>If both phonetic and semantic name components are identifiable, use <strong>Hybrid</strong>.</li>
+            <li>If the meaningful core is predominantly sound-based, use <strong>Transliteration</strong>.</li>
+            <li>If the meaningful core is predominantly meaning-based, use <strong>Free translation</strong>.</li>
+          </ol>
+          <p>
+            Generic components such as ROAD, STREET, BUILDING, HOUSE, COURT, GARDEN, and CENTRE do not
+            decide the category by themselves because they normally have conventional Chinese equivalents
+            in Hong Kong address data.
+          </p>
+        </section>
+
+        <section class="content-card" id="validation">
+          <p class="section-kicker">Data validation</p>
+          <h2>Human-check record</h2>
+          <p>
+            Fifty unique records were randomly drawn from the deduplicated corpus using Python’s
+            <code>random.Random(2026).sample()</code>. Each sampled row was checked against its source
+            feature, including the English field, Chinese field, CsuId, and unit context.
+          </p>
+          <div class="callout">
+            <strong>Error found:</strong> SHA TIN SPORTS GROUND / 沙田運動場 had originally been assigned
+            to <code>building</code>. It is an open-air sports ground and should be
+            <code>estate/facility</code>. This error motivated a systematic review of comparable facility
+            names.
+          </div>
+          <h3>Corrections resulting from the check</h3>
+          <ul>
+            <li>26 standalone facility names were reclassified from <code>building</code> to <code>estate/facility</code>.</li>
+            <li>The review covered sports grounds, playgrounds, parks, swimming pools, plazas and squares, sports courts, and a bus terminus.</li>
+            <li>Two name pairs became duplicates after reclassification and were merged: HIN TIN SWIMMING POOL / 顯田游泳池 and MA ON SHAN RECREATION GROUND / 馬鞍山遊樂場.</li>
+            <li>The final corpus contains 1,610 unique records and 50 records marked <code>human_checked = yes</code>.</li>
+          </ul>
+          <p>
+            The exact old and new IDs for all facility corrections are recorded in
+            <a href="reclassification_report.json">reclassification_report.json</a>.
+          </p>
+        </section>
+
+        <section class="content-card">
+          <p class="section-kicker">Method</p>
+          <h2>Corpus construction and cleaning log</h2>
+          <ol class="log-list">
+            <li>
+              <span class="log-date">Extraction</span>
+              The DATA.GOV.HK ALS Sha Tin District GeoJSON was read in full. Street, building, and estate/facility names were paired from their corresponding Chinese and English fields.
+            </li>
+            <li>
+              <span class="log-date">Filtering</span>
+              Pairs were required to have non-empty English and Chinese sides, Latin letters in English, Han characters in Chinese, and no pure-numeric, placeholder, malformed, or clearly truncated values.
+            </li>
+            <li>
+              <span class="log-date">Normalisation</span>
+              Unicode NFKC was applied, whitespace was collapsed, English keys were uppercased, and Chinese parentheses were normalised to full-width forms. Output names preserve the first observed spelling.
+            </li>
+            <li>
+              <span class="log-date">Deduplication</span>
+              Exact pairs were first deduplicated by English name, Chinese name, and unit. Normalised keys reduced the 1,613 exact unique pairs to 1,612 before the facility reclassification.
+            </li>
+            <li>
+              <span class="log-date">Facility review</span>
+              After manual checking, 26 open or standalone facility names were moved to estate/facility. Two pairs merged with existing records, producing a final total of 1,610.
+            </li>
+            <li>
+              <span class="log-date">Classification</span>
+              Translation strategy labels were applied to the final name pairs. Uncertain cases remain in Other and are explicitly marked in the notes.
+            </li>
+          </ol>
+        </section>
+
+        <section class="content-card">
+          <p class="section-kicker">Limitations</p>
+          <h2>Interpretive caution</h2>
+          <ul>
+            <li>The corpus comes from one district and one official address dataset; results should not be generalised to all Hong Kong naming.</li>
+            <li>Some English names are romanisations of Chinese names rather than translations created from English. Category labels therefore describe the surface relation visible in each bilingual pair.</li>
+            <li>Commercial and residential names often use creative branding. These are kept in Other instead of being forced into phonetic or semantic categories.</li>
+            <li>Translation strategy labels are analytical judgements, not properties encoded by the source data.</li>
+          </ul>
+        </section>
+
+        <section class="content-card" id="source">
+          <p class="section-kicker">Source and rights</p>
+          <h2>Dataset provenance</h2>
+          <p>
+            Dataset: Address (地址). File: als_addresses_(sha_tin_district).geojson.
+            Retrieved 2026-12-11.
+          </p>
+          <ul>
+            <li><a href="https://data.gov.hk/en-data/dataset/hk-dpo-als_01-als">DATA.GOV.HK dataset page</a></li>
+            <li><a href="https://portal.csdi.gov.hk/geoportal/#metadataInfoPanel">CSDI dataset detail page</a></li>
+            <li><a href="https://portal.csdi.gov.hk/csdi-webpage/metadata/dpo_rcd_1629267205232_33603/html">CSDI metadata record</a></li>
+          </ul>
+          <div class="callout">
+            The metadata record marks access and use constraints as <strong>copyright</strong> and the
+            access status as “Open for Public.” This project cites the source and uses short address-name
+            records for coursework and public display.
+          </div>
+        </section>
+      </div>
+
+      <div data-lang-panel="zh" hidden>
+        <section class="content-card">
+          <p class="section-kicker">研究框架</p>
+          <h2>街道名稱與建築名稱有何差異？</h2>
+          <p>
+            本研究比較沙田區英文街道名稱與建築、屋苑及設施名稱的中文呈現方式。核心問題是：街道名稱是否更傾向保留地名的語音形式，而建築與設施名稱是否容許更多意譯、混合命名或商業創意命名。
+          </p>
+          <div class="callout">
+            <strong>分類單位：</strong>由英文名、中文名及 <code>unit</code> 共同識別的唯一雙語名稱對。同一名稱重複出現在多個地址點，不會重複計為新的分類單位。
+          </div>
+        </section>
+
+        <section class="content-card">
+          <p class="section-kicker">類別</p>
+          <h2>四類標記方案</h2>
+          <p>
+            此方案參考 Vinay 與 Darbelnet（1958/1995）討論的翻譯程序，尤其是借譯、直譯與改編，並改造成適合專名及描述性名稱成分的分析框架。
+          </p>
+          <div class="table-responsive">
+            <table class="codebook-table">
+              <thead>
+                <tr>
+                  <th>類別</th>
+                  <th>定義</th>
+                  <th>判定規則</th>
+                  <th>例子與邊界案例</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="category-name">Transliteration 音譯</span></td>
+                  <td>名稱的主要成分主要按英文讀音以中文字對應；即使 ROAD、HOUSE 等通用類別詞被意譯，也不改變整體判斷。</td>
+                  <td>主要專名成分可辨認為語音轉寫，且沒有另一個明顯的語義成分改變策略時使用。</td>
+                  <td>
+                    <strong>正面：</strong>A KUNG KOK SHAN ROAD → 亞公角山路<br>
+                    <strong>反面：</strong>LION ROCK TUNNEL ROAD → 獅子山隧道公路<br>
+                    <strong>邊界：</strong>ASCOT HEIGHTS → 雅士閣；Ascot 按音轉寫，HEIGHTS 屬通用成分，不單獨決定類別。
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="category-name">Free translation 意譯</span></td>
+                  <td>中文名稱傳達英文名稱的意義，而不是其主要讀音。</td>
+                  <td>主要成分可辨認為語義對應，包括制度化的機構名稱翻譯時使用。</td>
+                  <td>
+                    <strong>正面：</strong>LION ROCK TUNNEL ROAD → 獅子山隧道公路<br>
+                    <strong>反面：</strong>MONTE PATH → 綠怡徑<br>
+                    <strong>邊界：</strong>GOLDEN LION GARDEN → 金獅花園；即使中文次序調整，仍屬語義轉換。
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="category-name">Hybrid 混合</span></td>
+                  <td>中文名稱同時包含專名音譯與另一有意義成分的語義翻譯。</td>
+                  <td>兩種程序都能明確辨認時使用。單一的建築類別後綴不足以構成混合。</td>
+                  <td>
+                    <strong>正面：</strong>A KUNG KOK GOVERNMENT QUARTERS → 亞公角政府宿舍<br>
+                    <strong>反面：</strong>A KUNG KOK SHAN ROAD → 亞公角山路<br>
+                    <strong>邊界：</strong>SHA TIN HEIGHTS ROAD → 沙田嶺路；Sha Tin 保留語音形式，HEIGHTS 則譯為「嶺」。
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="category-name">Other 其他</span></td>
+                  <td>保留英文、以品牌或創意中文重新命名、和英文名稱沒有可靠音義對應，或證據不足以分類的名稱。</td>
+                  <td>確認名稱既非明顯音譯亦非明顯意譯後使用。證據不足時在 notes 加上 <code>category_ambiguous</code>，不臆測策略。</td>
+                  <td>
+                    <strong>正面：</strong>ALTISSIMO → 泓碧<br>
+                    <strong>反面：</strong>CHRIST COLLEGE → 基督書院<br>
+                    <strong>邊界：</strong>TECHNOLOGY PARK → 達利廣場；Technology 與 Park 均沒有直接轉換，因此列為 Other。
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="content-card">
+          <p class="section-kicker">判定次序</p>
+          <h2>避免類別重疊</h2>
+          <ol>
+            <li>先檢查是否保留英文、使用難以對應的品牌或創意名稱，或證據不足；若是，列為 <strong>Other</strong>。</li>
+            <li>若同時可辨認音譯與意譯成分，列為 <strong>Hybrid</strong>。</li>
+            <li>若有意義的核心成分主要按聲音對應，列為 <strong>Transliteration</strong>。</li>
+            <li>若有意義的核心成分主要按意義轉換，列為 <strong>Free translation</strong>。</li>
+          </ol>
+          <p>
+            ROAD、STREET、BUILDING、HOUSE、COURT、GARDEN、CENTRE 等通用成分在香港地址中有常用中文對應，因此不會單獨決定整體翻譯策略。
+          </p>
+        </section>
+
+        <section class="content-card" id="validation-zh">
+          <p class="section-kicker">資料核驗</p>
+          <h2>人工核驗紀錄</h2>
+          <p>
+            從去重後語料中以 Python <code>random.Random(2026).sample()</code> 隨機抽取 50 條唯一記錄。每條均對照原始 Feature 的英文欄位、中文欄位、CsuId 及 unit 語境。
+          </p>
+          <div class="callout">
+            <strong>發現錯誤：</strong>SHA TIN SPORTS GROUND / 沙田運動場原先被歸入 <code>building</code>。它是一個露天運動場，應屬 <code>estate/facility</code>。這個錯誤促成了對同類設施名稱的系統性覆核。
+          </div>
+          <h3>核驗後作出的修正</h3>
+          <ul>
+            <li>26 個獨立設施名稱由 <code>building</code> 改判為 <code>estate/facility</code>。</li>
+            <li>覆核範圍包括運動場、遊樂場、公園、游泳池、廣場、球場及巴士總站。</li>
+            <li>改判後有兩組名稱重複並已合併：HIN TIN SWIMMING POOL / 顯田游泳池，以及 MA ON SHAN RECREATION GROUND / 馬鞍山遊樂場。</li>
+            <li>最終語料有 1,610 條唯一記錄，其中 50 條標記為 <code>human_checked = yes</code>。</li>
+          </ul>
+          <p>
+            所有設施改判的新舊 ID 及理由可查閱 <a href="reclassification_report.json">reclassification_report.json</a>。
+          </p>
+        </section>
+
+        <section class="content-card">
+          <p class="section-kicker">方法</p>
+          <h2>語料建構與清洗紀錄</h2>
+          <ol class="log-list">
+            <li>
+              <span class="log-date">擷取</span>
+              完整讀取 DATA.GOV.HK 的沙田區 ALS GeoJSON，將街道、建築及屋苑／設施的中英文欄位配對。
+            </li>
+            <li>
+              <span class="log-date">篩選</span>
+              要求中英文兩側非空、英文含拉丁字母、中文含漢字，並排除純數字、佔位值、格式錯誤及明顯截斷的名稱。
+            </li>
+            <li>
+              <span class="log-date">正規化</span>
+              套用 Unicode NFKC、合併連續空白、英文鍵轉為大寫，中文括號統一為全角。輸出名稱保留首次出現的原文。
+            </li>
+            <li>
+              <span class="log-date">去重</span>
+              先按英文名、中文名及 unit 精確去重；正規化鍵將 1,613 個精確唯一名稱對減至 1,612 個，之後再進行設施改判。
+            </li>
+            <li>
+              <span class="log-date">設施覆核</span>
+              人工檢查後，將 26 個露天或獨立設施名稱移至 estate/facility；兩組與現有記錄合併，最終為 1,610 條。
+            </li>
+            <li>
+              <span class="log-date">分類</span>
+              為最終名稱對標記翻譯策略。無法可靠判斷的項目保留在 Other，並在 notes 明確標示。
+            </li>
+          </ol>
+        </section>
+
+        <section class="content-card">
+          <p class="section-kicker">限制</p>
+          <h2>解釋上的注意事項</h2>
+          <ul>
+            <li>語料只來自一個地區及一個官方地址資料集，不能直接推論至全香港的命名慣例。</li>
+            <li>部分英文名稱本身就是中文名稱的羅馬化，而非由英文新造的翻譯。因此類別描述的是雙語名稱對之間可見的表面關係。</li>
+            <li>商業及住宅名稱常採用創意品牌策略；這類項目保留在 Other，不強行歸入音譯或意譯。</li>
+            <li>翻譯策略是研究者的分析判斷，不是原始資料已編碼的屬性。</li>
+          </ul>
+        </section>
+
+        <section class="content-card" id="source-zh">
+          <p class="section-kicker">資料來源與權利</p>
+          <h2>資料集來源</h2>
+          <p>
+            資料集：地址（Address）。檔案：als_addresses_(sha_tin_district).geojson。擷取日期：2026-12-11。
+          </p>
+          <ul>
+            <li><a href="https://data.gov.hk/en-data/dataset/hk-dpo-als_01-als">DATA.GOV.HK 資料集頁面</a></li>
+            <li><a href="https://portal.csdi.gov.hk/geoportal/#metadataInfoPanel">CSDI 資料集詳情頁</a></li>
+            <li><a href="https://portal.csdi.gov.hk/csdi-webpage/metadata/dpo_rcd_1629267205232_33603/html">CSDI 元資料記錄</a></li>
+          </ul>
+          <div class="callout">
+            元資料把存取及使用限制標示為 <strong>copyright</strong>，公開狀態為「Open for Public／開放給公眾」。本項目清楚標示來源，只使用短小的地址名稱記錄作課程及公開展示用途。
+          </div>
+        </section>
+      </div>
+
+      <footer class="subpage-footer">
+        <div>Source: <a href="https://data.gov.hk/en-data/dataset/hk-dpo-als_01-als">Address (地址)</a>, DATA.GOV.HK; retrieved 2026-12-11.</div>
+        <div><a href="https://portal.csdi.gov.hk/csdi-webpage/metadata/dpo_rcd_1629267205232_33603/html">CSDI metadata</a></div>
+      </footer>
+    </main>
+  </body>
+</html>

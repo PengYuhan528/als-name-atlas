@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Learning report for the ALS Sha Tin bilingual address-name corpus">
+    <title>ALS Name Atlas | Report</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="report.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="ALS Name Atlas home">
+          <span class="brand-mark" aria-hidden="true">A</span>
+          <span class="brand-copy">
+            <strong>ALS Name Atlas</strong>
+            <span data-page-subtitle>Learning report</span>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary navigation">
+          <a class="nav-link" href="index.html" data-explorer-link>Data Explorer</a>
+          <a class="nav-link" href="codebook.html" data-codebook-link>Codebook</a>
+          <a class="nav-link is-active" href="report.html" aria-current="page" data-report-nav>Report</a>
+        </nav>
+
+        <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch language">
+          <span class="language-current">EN</span>
+          <span aria-hidden="true">/</span>
+          <span class="language-other">繁中</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <div class="page-hero">
+        <p class="eyebrow" data-page-eyebrow>Learning report</p>
+        <h1 data-page-title>From Sound to Meaning?</h1>
+        <p class="hero-summary" data-page-summary>
+          A study of translation strategies in Sha Tin’s official bilingual address names.
+        </p>
+      </div>
+
+      <div data-lang-panel="en">
+        <section class="content-card report-abstract">
+          <p class="section-kicker">Abstract</p>
+          <p>
+            This project examines whether street names and building or facility names use different
+            translation strategies in Sha Tin’s official bilingual address data. The corpus contains
+            1,610 unique English–Chinese name pairs. Street names are overwhelmingly transliterated,
+            while building and facility names show a more varied mix of transliteration, free
+            translation, hybrid naming, and creative naming.
+          </p>
+        </section>
+
+        <section class="content-card">
+          <p class="section-kicker">01</p>
+          <h2>Origin</h2>
+          <p>
+            I became interested in this topic because Hong Kong’s bilingual public spaces make the
+            contrast between sound-based and meaning-based names visible every day. Some street names
+            seem to preserve pronunciation, while many building names communicate a concept, image,
+            or brand.
+          </p>
+        </section>
+
+        <section class="content-card">
+          <p class="section-kicker">02</p>
+          <h2>Background</h2>
+          <p>
+            Official bilingual address data offer a practical way to study this contrast because each
+            record pairs an English and Chinese name. Translation procedures such as borrowing,
+            literal translation, and adaptation, discussed by Vinay and Darbelnet, provide a starting
+            point for distinguishing transliteration, free translation, and mixed strategies.
+          </p>
+        </section>
+
+        <section class="content-card">
+          <p class="section-kicker">03</p>
+          <h2>Gap</h2>
+          <p>
+            DATA.GOV.HK provides bilingual address names, but it does not analyse how those names are
+            translated. Existing lists also do not make it easy to compare streets with buildings and
+            facilities. This project fills that small gap by turning address records into an
+            interactive, searchable corpus with explicit categories.
+          </p>
+        </section>
+
+        <section class="content-card">
+          <p class="section-kicker">04</p>
+          <h2>Questions</h2>
+          <p>
+            Do Sha Tin street names favour transliteration, while building and facility names use a
+            wider range of strategies?
+          </p>
+          <ul>
+            <li>How does each name type distribute across the four strategy categories?</li>
+            <li>Do buildings and facilities use more free, hybrid, or creative naming than streets?</li>
+            <li>What do these patterns suggest about the different functions of street and building names?</li>
+          </ul>
+        </section>
+
+        <section class="content-card">
+          <p class="section-kicker">05</p>
+          <h2>Method</h2>
+          <p>
+            I used the DATA.GOV.HK ALS Sha Tin District GeoJSON. The full dataset contained 8,823
+            address features. I extracted paired English and Chinese names from the street, building,
+            and estate/facility fields, removed empty and clearly invalid pairs, normalised spelling
+            variants, and deduplicated by English name, Chinese name, and unit. The final corpus
+            contains 1,610 unique name pairs.
+          </p>
+          <p>
+            Each pair was classified using the codebook as Transliteration, Free translation, Hybrid,
+            or Other. Fifty records were checked against their source features using a fixed random
+            sample. The check found that SHA TIN SPORTS GROUND / 沙田運動場 had been classified as a
+            building. I corrected it to estate/facility and reviewed related open facilities. This led
+            to 26 reclassifications and two duplicate merges.
+          </p>
+        </section>
+
+        <section class="content-card">
+          <p class="section-kicker">06</p>
+          <h2>Analysis</h2>
+          <figure class="report-figure">
+            <div class="figure-heading">
+              <strong>Figure 1. Strategy distribution by name type</strong>
+              <span>Percentage within each unit</span>
+            </div>
+            <div class="strategy-bars" aria-label="Translation strategy percentages by name type">
+              <div class="strategy-row">
+                <span class="strategy-label">Street · 173</span>
+                <div class="strategy-track" title="Transliteration 93.64%; Free translation 1.73%; Hybrid 3.47%; Other 1.16%">
+                  <span class="segment transliteration" style="width:93.64%"></span>
+                  <span class="segment free" style="width:1.73%"></span>
+                  <span class="segment hybrid" style="width:3.47%"></span>
+                  <span class="segment other" style="width:1.16%"></span>
+                </div>
+              </div>
+              <div class="strategy-row">
+                <span class="strategy-label">Building · 1,117</span>
+                <div class="strategy-track" title="Transliteration 37.69%; Free translation 7.70%; Hybrid 26.05%; Other 28.56%">
+                  <span class="segment transliteration" style="width:37.69%"></span>
+                  <span class="segment free" style="width:7.70%"></span>
+                  <span class="segment hybrid" style="width:26.05%"></span>
+                  <span class="segment other" style="width:28.56%"></span>
+                </div>
+              </div>
+              <div class="strategy-row">
+                <span class="strategy-label">Estate / Facility · 320</span>
+                <div class="strategy-track" title="Transliteration 29.06%; Free translation 10.31%; Hybrid 27.50%; Other 33.13%">
+                  <span class="segment transliteration" style="width:29.06%"></span>
+                  <span class="segment free" style="width:10.31%"></span>
+                  <span class="segment hybrid" style="width:27.50%"></span>
+                  <span class="segment other" style="width:33.13%"></span>
+                </div>
+              </div>
+            </div>
+            <figcaption class="figure-legend">
+              <span><i class="legend-transliteration"></i>Transliteration</span>
+              <span><i class="legend-free"></i>Free translation</span>
+              <span><i class="legend-hybrid"></i>Hybrid</span>
+              <span><i class="legend-other"></i>Other</span>
+            </figcaption>
+            <figcaption>
+              The interactive Sankey, treemap, and heat map in Data Explorer provide the same comparison with user-controlled filters.
+            </figcaption>
+          </figure>
+
+          <h3>Street names</h3>
+          <p>
+            Street names are highly consistent: 93.64% are transliterations. This suggests that street
+            naming is mainly referential. The phonetic form helps identify a specific place, while the
+            road type is usually expressed by a familiar Chinese suffix such as 路, 街, or 道.
+          </p>
+          <h3>Buildings and facilities</h3>
+          <p>
+            Building and facility names are much more varied. Transliteration falls to 37.69% for
+            buildings and 29.06% for estates and facilities. The higher shares of Hybrid and Other
+            reveal a mix of institutional, descriptive, residential, and commercial naming.
+          </p>
+          <p>
+            Free translation remains a minority. The evidence therefore supports a movement toward
+            strategy diversification, not a simple replacement of transliteration by free translation.
+          </p>
+        </section>
+
+        <section class="content-card">
+          <p class="section-kicker">07</p>
+          <h2>Conclusion</h2>
+          <p>
+            The main hypothesis is broadly supported. Street names in Sha Tin strongly favour
+            transliteration, while building and facility names use more varied strategies. This
+            difference reflects their functions: streets mainly locate places, whereas buildings and
+            facilities also communicate purpose, identity, and market image.
+          </p>
+        </section>
+
+        <section class="content-card">
+          <p class="section-kicker">08</p>
+          <h2>Reflection</h2>
+          <p>
+            AI was useful for extracting data, cleaning inconsistencies, writing code, and proposing
+            an initial classification. It was less reliable when a name required local knowledge of
+            what the place actually is. The sports-ground error showed that AI can follow surface
+            wording while missing a semantic distinction.
+          </p>
+          <p>
+            I learned that a corpus is not simply a collection of correct strings. It depends on
+            explicit filters, consistent categories, a change log, and human checking. The high
+            proportion of Other also shows that creative naming cannot always be forced into a binary
+            choice between sound and meaning.
+          </p>
+        </section>
+
+        <section class="content-card" id="ai-use">
+          <p class="section-kicker">AI use declaration</p>
+          <h2>How AI supported the project</h2>
+          <p>
+            I used OpenAI Codex, a GPT-5-based coding assistant in the Codex desktop environment, to
+            support data extraction, cleaning, category suggestions, website development, and text
+            drafting.
+          </p>
+          <h3>Work completed by the researcher</h3>
+          <ul>
+            <li>I chose the research question and approved the four-category framework.</li>
+            <li>I checked 50 sampled records against the original source data.</li>
+            <li>I identified the sports-ground classification error and supervised the correction process.</li>
+            <li>I reviewed category decisions and the final website content.</li>
+          </ul>
+          <h3>Example prompt</h3>
+          <blockquote class="prompt-quote">
+            “Read this GeoJSON and extract bilingual address-name pairs. Apply the stated filters,
+            document rejected records, deduplicate by English name, Chinese name and unit, and report
+            totals without inventing data.”
+          </blockquote>
+          <h3>An AI error and how it was found</h3>
+          <p>
+            The AI initially classified SHA TIN SPORTS GROUND / 沙田運動場 as a building. I noticed
+            that an outdoor sports ground is not a building. After changing it to estate/facility, I
+            requested a broader review of parks, playgrounds, pools, plazas, courts, and piers. The
+            correction affected 26 facility names and merged two duplicate pairs.
+          </p>
+        </section>
+
+        <section class="content-card">
+          <p class="section-kicker">Limitations</p>
+          <h2>Scope and caution</h2>
+          <p>
+            The findings describe one official address dataset for Sha Tin, not all Hong Kong names.
+            Some English names are romanisations of Chinese names, and strategy labels remain
+            analytical judgements. Commercial and creative names are often placed in Other, so their
+            high share should not be interpreted as translation failure.
+          </p>
+        </section>
+
+        <section class="content-card">
+          <p class="section-kicker">Data and rights</p>
+          <h2>Source dataset</h2>
+          <p>
+            Dataset: Address (地址). File: als_addresses_(sha_tin_district).geojson.
+            Retrieved 2026-12-11.
+          </p>
+          <ul>
+            <li><a href="https://data.gov.hk/en-data/dataset/hk-dpo-als_01-als">DATA.GOV.HK dataset page</a></li>
+            <li><a href="https://portal.csdi.gov.hk/geoportal/#metadataInfoPanel">CSDI dataset detail page</a></li>
+            <li><a href="https://portal.csdi.gov.hk/csdi-webpage/metadata/dpo_rcd_1629267205232_33603/html">CSDI metadata record</a></li>
+          </ul>
+          <p>
+            The CSDI metadata marks access and use constraints as copyright and the access status
+            as “Open for Public.” This project cites the source and uses short address-name records
+            for coursework and public display.
+          </p>
+        </section>
+      </div>
+
+      <div data-lang-panel="zh" hidden>
+        <section class="content-card report-abstract">
+          <p class="section-kicker">摘要</p>
+          <p>
+            本研究比較沙田官方雙語地址資料中，街道名稱與建築／設施名稱是否採用不同的翻譯策略。語料庫包含 1,610 組唯一的中英文名稱對。街道名稱以音譯為主，建築及設施名稱則呈現更分散的音譯、意譯、混合與創意命名模式。
+          </p>
+        </section>
+
+        <section class="content-card">
+          <p class="section-kicker">01</p>
+          <h2>研究緣起</h2>
+          <p>
+            我對這個題目產生興趣，是因為香港的雙語公共空間每天都呈現「按聲音命名」與「按意義命名」的差異。有些街道名稱保留英文讀音，很多建築名稱則傳達某種概念、形象或品牌。
+          </p>
+        </section>
+
+        <section class="content-card">
+          <p class="section-kicker">02</p>
+          <h2>研究背景</h2>
+          <p>
+            官方雙語地址資料把英文和中文名稱配對，適合用來研究這種差異。Vinay 與 Darbelnet 討論的借譯、直譯和改編等翻譯程序，可以作為區分音譯、意譯和混合策略的起點。
+          </p>
+        </section>
+
+        <section class="content-card">
+          <p class="section-kicker">03</p>
+          <h2>研究缺口</h2>
+          <p>
+            DATA.GOV.HK 提供雙語地址名稱，但沒有分析這些名稱如何翻譯，也沒有提供街道與建築／設施類型的比較。本項目把地址記錄整理為可搜尋、可篩選的互動語料庫，並加入明確的分類標準。
+          </p>
+        </section>
+
+        <section class="content-card">
+          <p class="section-kicker">04</p>
+          <h2>研究問題</h2>
+          <p>
+            沙田街道名稱是否較傾向音譯，而建築及設施名稱是否採用更多種類的翻譯策略？
+          </p>
+          <ul>
+            <li>不同名稱類型在四種翻譯策略上的分佈如何？</li>
+            <li>建築及設施名稱是否比街道名稱更常使用意譯、混合或創意命名？</li>
+            <li>這些差異反映街道名稱與建築名稱在功能上的甚麼分別？</li>
+          </ul>
+        </section>
+
+        <section class="content-card">
+          <p class="section-kicker">05</p>
+          <h2>研究方法</h2>
+          <p>
+            我使用 DATA.GOV.HK 的沙田區 ALS GeoJSON。原始資料包含 8,823 個地址 Feature。我從街道、建築及屋苑／設施欄位提取中英文名稱，排除空白及明顯無效的名稱，統一拼寫格式，再按英文名、中文名及 unit 去重。最終語料庫共有 1,610 組唯一名稱對。
+          </p>
+          <p>
+            每一組名稱按照 Codebook 分為 Transliteration、Free translation、Hybrid 或 Other。我以固定隨機種子抽取 50 條，對照原始 Feature 核驗。核驗發現 SHA TIN SPORTS GROUND / 沙田運動場 原被歸為 building；我把它改為 estate/facility，並覆核同類露天設施，最終改判 26 條並合併兩組重複記錄。
+          </p>
+        </section>
+
+        <section class="content-card">
+          <p class="section-kicker">06</p>
+          <h2>分析</h2>
+          <figure class="report-figure">
+            <div class="figure-heading">
+              <strong>圖一：各名稱類型內的翻譯策略分佈</strong>
+              <span>每類名稱的百分比</span>
+            </div>
+            <div class="strategy-bars" aria-label="各名稱類型翻譯策略百分比">
+              <div class="strategy-row">
+                <span class="strategy-label">街道 · 173</span>
+                <div class="strategy-track" title="音譯 93.64%；意譯 1.73%；混合 3.47%；其他 1.16%">
+                  <span class="segment transliteration" style="width:93.64%"></span>
+                  <span class="segment free" style="width:1.73%"></span>
+                  <span class="segment hybrid" style="width:3.47%"></span>
+                  <span class="segment other" style="width:1.16%"></span>
+                </div>
+              </div>
+              <div class="strategy-row">
+                <span class="strategy-label">建築 · 1,117</span>
+                <div class="strategy-track" title="音譯 37.69%；意譯 7.70%；混合 26.05%；其他 28.56%">
+                  <span class="segment transliteration" style="width:37.69%"></span>
+                  <span class="segment free" style="width:7.70%"></span>
+                  <span class="segment hybrid" style="width:26.05%"></span>
+                  <span class="segment other" style="width:28.56%"></span>
+                </div>
+              </div>
+              <div class="strategy-row">
+                <span class="strategy-label">屋苑／設施 · 320</span>
+                <div class="strategy-track" title="音譯 29.06%；意譯 10.31%；混合 27.50%；其他 33.13%">
+                  <span class="segment transliteration" style="width:29.06%"></span>
+                  <span class="segment free" style="width:10.31%"></span>
+                  <span class="segment hybrid" style="width:27.50%"></span>
+                  <span class="segment other" style="width:33.13%"></span>
+                </div>
+              </div>
+            </div>
+            <figcaption class="figure-legend">
+              <span><i class="legend-transliteration"></i>音譯</span>
+              <span><i class="legend-free"></i>意譯</span>
+              <span><i class="legend-hybrid"></i>混合</span>
+              <span><i class="legend-other"></i>其他</span>
+            </figcaption>
+            <figcaption>
+              Data Explorer 中的 Sankey、Treemap 和 Heat map 可按使用者選擇的條件呈現相同比較。
+            </figcaption>
+          </figure>
+
+          <h3>街道名稱</h3>
+          <p>
+            街道名稱高度一致，其中 93.64% 屬音譯。這說明街道命名主要承擔定位功能：保留讀音有助辨識特定地點，而道路類型通常由「路」、「街」或「道」等常見中文後綴表達。
+          </p>
+          <h3>建築及設施名稱</h3>
+          <p>
+            建築及設施名稱明顯較為多樣。建築名稱的音譯比例為 37.69%，屋苑／設施則為 29.06%。混合與其他類別的比例較高，反映機構、描述性、住宅和商業命名並存。
+          </p>
+          <p>
+            意譯本身仍屬少數。因此數據支持的是「策略多樣化」，而不是簡單地由音譯轉向意譯。
+          </p>
+        </section>
+
+        <section class="content-card">
+          <p class="section-kicker">07</p>
+          <h2>結論</h2>
+          <p>
+            主要假設大致成立：沙田街道名稱明顯傾向音譯，而建築及設施名稱採用更多種類的策略。這種差異與命名功能有關：街道主要用於定位，建築及設施則同時傳達用途、身份和市場形象。
+          </p>
+        </section>
+
+        <section class="content-card">
+          <p class="section-kicker">08</p>
+          <h2>反思</h2>
+          <p>
+            AI 在資料提取、清洗、編寫程式和提出初步分類方面很有幫助，但在需要理解「該地點實際是甚麼」時並不完全可靠。沙田運動場的錯誤說明，AI 可能只看表面詞語，而忽略語義和實際用途。
+          </p>
+          <p>
+            我學到語料庫不只是正確字串的集合，還需要明確的篩選規則、一致的分類、修改記錄和人工核驗。Other 所佔比例也說明，創意命名並非總能簡單歸入「按聲音」或「按意義」。
+          </p>
+        </section>
+
+        <section class="content-card" id="ai-use-zh">
+          <p class="section-kicker">AI 使用聲明</p>
+          <h2>AI 如何協助本項目</h2>
+          <p>
+            我使用 Codex 桌面環境中的 OpenAI Codex（基於 GPT-5 的編程助理）協助資料提取、清洗、類別建議、網站開發及文字草擬。
+          </p>
+          <h3>由研究者完成的工作</h3>
+          <ul>
+            <li>我選擇研究問題，並確認四類分類框架。</li>
+            <li>我對照原始資料，人工核驗 50 條抽樣記錄。</li>
+            <li>我發現運動場分類錯誤，並監督相應的修正流程。</li>
+            <li>我審閱了類別判斷及網站最終內容。</li>
+          </ul>
+          <h3>提示詞示例</h3>
+          <blockquote class="prompt-quote">
+            「閱讀此 GeoJSON，提取中英文地址名稱對，按照指定條件篩選，記錄被排除的資料，按英文名、中文名及 unit 去重，並如實報告總數，不得虛構資料。」
+          </blockquote>
+          <h3>AI 的錯誤及發現方式</h3>
+          <p>
+            AI 最初把 SHA TIN SPORTS GROUND / 沙田運動場 歸為 building。我判斷露天運動場並不是建築，因此把它改為 estate/facility，並要求覆核公園、遊樂場、游泳池、廣場、球場及碼頭等同類名稱。這項修正如實影響 26 個設施名稱，並合併了兩組重複記錄。
+          </p>
+        </section>
+
+        <section class="content-card">
+          <p class="section-kicker">研究限制</p>
+          <h2>範圍與注意事項</h2>
+          <p>
+            本研究只描述沙田一個官方地址資料集，不能代表全香港。部分英文名稱本身是中文名稱的羅馬化，而策略類別仍是研究者的分析判斷。商業及創意名稱多被歸入 Other，因此其較高比例不應被理解為翻譯失敗。
+          </p>
+        </section>
+
+        <section class="content-card">
+          <p class="section-kicker">資料與權利</p>
+          <h2>來源資料集</h2>
+          <p>
+            資料集：地址（Address）。檔案：als_addresses_(sha_tin_district).geojson。擷取日期：2026-12-11。
+          </p>
+          <ul>
+            <li><a href="https://data.gov.hk/en-data/dataset/hk-dpo-als_01-als">DATA.GOV.HK 資料集頁面</a></li>
+            <li><a href="https://portal.csdi.gov.hk/geoportal/#metadataInfoPanel">CSDI 資料集詳情頁</a></li>
+            <li><a href="https://portal.csdi.gov.hk/csdi-webpage/metadata/dpo_rcd_1629267205232_33603/html">CSDI 元資料記錄</a></li>
+          </ul>
+          <p>
+            CSDI 元資料把存取及使用限制標示為 copyright，公開狀態為「Open for Public／開放給公眾」。本項目清楚標示來源，只使用短小的地址名稱記錄作課程及公開展示用途。
+          </p>
+        </section>
+      </div>
+
+      <footer class="subpage-footer">
+        <div>Source: <a href="https://data.gov.hk/en-data/dataset/hk-dpo-als_01-als">Address (地址)</a>, DATA.GOV.HK; retrieved 2026-12-11.</div>
+        <div><a href="https://portal.csdi.gov.hk/csdi-webpage/metadata/dpo_rcd_1629267205232_33603/html">CSDI metadata</a></div>
+      </footer>
+    </main>
+  </body>
+</html>
